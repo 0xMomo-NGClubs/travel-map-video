@@ -21,7 +21,7 @@
 | `openingDuration` | `number` | `2.8` | Opening ticket beat length in seconds. |
 | `outroDuration` | `number` | `2.4` | Ending full-map overview length in seconds. |
 | `audio` | `object` | optional | `{ "src": "assets/bgm.mp3", "volume": 0.45, "fadeIn": 0.8, "fadeOut": 1.2 }`. |
-| `stops` | `Stop[]` | required (2–6 items) | Ordered list of itinerary stops. |
+| `stops` | `Stop[]` | required (2–8 items) | Ordered list of itinerary stops (multi-day `D1..D8` or multi-spot `01..08`). |
 
 ## `Stop` Object Fields
 

@@ -20,15 +20,20 @@ Build crisp, deterministic, zero-gibberish animated travel guide videos from a s
 
 ## Workflow
 
-### Step 1: Gather Trip Brief & Choose Postcard Mode
+### Step 1: Research Itinerary (Web Search) & Gather Brief
 
-Before generating assets, clarify (or infer from the user's prompt):
-- **Destination & duration**: City/region, number of days (`2`–`5` days; default `3`), total video length (default `15s` for 3 days; ~4–5s per additional day).
+When the user provides only a destination name or rough idea (e.g., "德清莫干山 3 日游" or "京都 5 站 Citywalk"), **use web search first** (when available) to ground every detail in reality:
+- **Geographic layout**: Confirm real cardinal directions (north/south/east/west) of major landmarks so the hand-drawn map and dashed route flow naturally without backtracking.
+- **Authentic spots & pacing**: Choose iconic, visually distinct stops (`2` to `8` stops supported — works for 2–7 day itineraries `D1..D7`, 1-day multi-spot city walks `01..06`, or multi-city road trips).
+- **Realistic budget**: Estimate a grounded per-person budget for ordinary comfortable travelers (standard homestay/hotel split by 2 + tickets + local food + local transit — avoid inflated luxury resort pricing unless requested).
+- **Transport icon**: Match real arrival mode: `train` (high-speed rail), `plane`, `car`, or `ferry`.
+
+Also clarify (or infer):
+- **Duration**: Default `15s` for 3 stops; auto-scales (~3.25s per stop + opening/outro, so 5 stops ≈ `21.5s`, 6 stops ≈ `24.7s`).
 - **Postcard source mode**:
-  - `photo` (**Recommended when user has real photos**): Use the user's real travel photos for postcards. Ask for local file paths (or folder) and which day each photo belongs to. Supports focal-point framing (`objectPosition`, e.g. `"50% 35%"` for portraits) and subtle film/editorial postcard styling.
+  - `photo` (**Recommended when user has real photos**): Use the user's real travel photos for postcards. Ask for local file paths (or folder) and which stop each photo belongs to. Supports focal-point framing (`objectPosition`, e.g. `"50% 35%"` for portraits) and subtle film/editorial postcard styling.
   - `ai`: Generate matching hand-drawn watercolor/gouache postcards with any available image generator (strictly **no text / no borders**).
-  - `hybrid`: Mix real photos on some days and AI illustrations on others, or optionally stylize real photos into watercolor via img2img.
-- **Transport icon**: `train` (high-speed rail), `plane`, `car`, or `ferry`.
+  - `hybrid`: Mix real photos on some stops and AI illustrations on others, or optionally stylize real photos into watercolor via img2img.
 - **Theme preset**: `cream-terracotta` (default warm beige + tomato orange), `lake-azure` (sky blue + coral), `matcha-ink` (sage tea green + vermilion), or custom hex colors.
 - **Optional BGM**: Local MP3/WAV/M4A file path if the user wants background music.
 

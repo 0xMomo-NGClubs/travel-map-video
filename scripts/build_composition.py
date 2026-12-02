@@ -4,7 +4,7 @@ Generate a HyperFrames-ready animated travel map HTML composition from trip.json
 
 Zero external dependencies (Python 3.9+ standard library only).
 Supports:
-  - 2 to 6 day stops on a continuous hand-drawn map
+  - 2 to 8 stops (multi-day trips D1..D8, 1-day city walks 01..08, or multi-city road trips)
   - Real travel photos ("photo"), AI watercolor postcards ("illustration"), or mixed
   - True dashed SVG route reveals via <mask>
   - Boundary-clamped camera pan/zoom math (never exposes blank edges)
@@ -162,8 +162,17 @@ def build_html(config: dict[str, Any], gsap_src: str) -> str:
     width = int(config.get("width", 1080))
     height = int(config.get("height", 1920))
     stops: list[dict[str, Any]] = config["stops"]
-    if not (2 <= len(stops) <= 6):
-        raise ValueError("trip.json must contain between 2 and 6 stops.")
+    if not (2 <= len(stops) <= 8):
+        raise ValueError("trip.json must contain between 2 and 8 stops.")
+
+    # Auto-fit top progress capsule for 2..8 stops so it never overflows 90% safe width
+    num_stops = len(stops)
+    if num_stops <= 4:
+        pill_font, pill_pad, sep_w, cap_gap, dot_disp = 28, "10px 22px", 26, 12, "block"
+    elif num_stops <= 6:
+        pill_font, pill_pad, sep_w, cap_gap, dot_disp = 23, "8px 14px", 14, 8, "block"
+    else:
+        pill_font, pill_pad, sep_w, cap_gap, dot_disp = 20, "7px 11px", 8, 6, "none"
 
     # Resolve theme
     theme_name = config.get("theme", "cream-terracotta")
@@ -598,31 +607,32 @@ def build_html(config: dict[str, Any], gsap_src: str) -> str:
         padding: 12px 18px;
         display: flex;
         align-items: center;
-        gap: 12px;
+        gap: {cap_gap}px;
         box-shadow: 0 12px 32px rgba(42, 34, 24, 0.14);
       }}
 
       .step-pill {{
         display: flex;
         align-items: center;
-        gap: 8px;
-        padding: 10px 22px;
+        gap: 7px;
+        padding: {pill_pad};
         border-radius: 999px;
-        font-size: 28px;
+        font-size: {pill_font}px;
         font-weight: 800;
-        letter-spacing: 1px;
+        letter-spacing: 0.8px;
         color: {theme['muted']};
       }}
 
       .step-dot {{
-        width: 12px;
-        height: 12px;
+        display: {dot_disp};
+        width: 11px;
+        height: 11px;
         border-radius: 999px;
         background: #c8bfb0;
       }}
 
       .step-sep {{
-        width: 26px;
+        width: {sep_w}px;
         height: 3px;
         border-radius: 2px;
         background: #dfd5c5;

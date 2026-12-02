@@ -88,8 +88,9 @@ npx hyperframes render --quality delivery --output travel-map-video.mp4
 
 ## Features Built Into `scripts/build_composition.py`
 
+- **Web-Researched Itineraries**: Give the agent just a destination name and it searches real geography, iconic stops, transport mode, and realistic per-person budgets automatically.
+- **2 to 8 Stops (Flexible Multi-Stop)**: Supports 2–8 stops — works for 2–7 day trips (`D1..D7`), 1-day multi-spot city walks (`01..06`), or multi-city road trips. Top progress capsule and video duration auto-scale cleanly.
 - **Real Photos + AI Watercolor + Hybrid**: Set `"mode": "photo"` for authentic Polaroid-style travel cards with custom focal point (`objectPosition`) and optional timestamp/location badge (`photoBadge`), or `"mode": "illustration"` for AI watercolor postcards.
-- **2 to 6 Stops**: Automatically computes timeline beats, progress capsule (`D1 · D2 · ...`), and smooth cubic-Bezier dashed routes.
 - **Boundary-Clamped Camera**: Automatically clamps GSAP pan/zoom coordinates so zoomed-in map shots never expose blank canvas edges.
 - **Zero-Occlusion Pin Labels**: Automatically fades out previous/edge pin tags during zoomed-in shots and reveals all pin labels together on the ending full-map overview.
 - **Platform Safe Zones**: Top capsule stays below `168px`; ending CTA stays strictly above the bottom `15%` (`y <= 1632px`).
