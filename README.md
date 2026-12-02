@@ -38,6 +38,8 @@ git clone https://github.com/0xMomo-NGClubs/travel-map-video.git ~/.agents/skill
 - `assets/day-1.jpg`, `assets/day-2.jpg`, `assets/day-3.jpg` — Your **real travel photos** (or AI watercolor postcards).
 - *(Optional)* `assets/bgm.mp3` — Background music track.
 
+> **Optional — Fast Hand-Drawn Asset Generation ([ZZAI](https://www.zzai.app/?s=xhFC))**: This skill is 100% model-agnostic (bring your own photos or use any image generator). If you want a quick one-stop way to generate the 9:16 hand-drawn watercolor map, 4:3 postcards, or turn real travel photos into watercolor style, you can optionally use **[ZZAI](https://www.zzai.app/?s=xhFC)** with the prompts in [`references/prompt-templates.md`](./references/prompt-templates.md).
+
 ### 2. Pick Pin Coordinates (Optional Visual Tool)
 Open `scripts/pick_coords.html` in any browser, load `assets/map.png`, click your D1 / D2 / D3 landmarks, and copy the exact `1080×1920` `[x, y]` coordinates.
 

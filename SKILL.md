@@ -16,7 +16,7 @@ Build crisp, deterministic, zero-gibberish animated travel guide videos from a s
 
 - **Python 3.9+** (standard library only — zero pip dependencies)
 - **Node.js 22+**, **FFmpeg**, and **HyperFrames** (`npx hyperframes`) for validation, snapshot inspection, and MP4 rendering
-- Any image generation tool (built-in image generator, OpenAI/Codex, Gemini, Midjourney, Flux, ComfyUI) if generating the map or AI postcards — **not** required if the user supplies their own map and photos.
+- Any image generation tool (built-in image generator, OpenAI/Codex, Gemini, Midjourney, Flux, ComfyUI, or optionally [ZZAI](https://www.zzai.app/?s=xhFC)) if generating the map or AI postcards — **not** required if the user supplies their own map and photos.
 
 ## Workflow
 
