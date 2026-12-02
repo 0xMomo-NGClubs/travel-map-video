@@ -1,0 +1,49 @@
+{
+  "title": "杭州西湖",
+  "subtitle": "3 日慢游",
+  "budget": "人均 ¥1600 · 不赶路",
+  "cta": "收藏这份行程",
+  "ticketCode": "G7301 · WEST LAKE",
+  "ticketRoute": "慢游车票 · 3 DAYS",
+  "ticketStamp": "手绘攻略",
+  "outroSummary": "杭州西湖 3 日慢游 · 人均 ¥1600",
+  "mapImage": "assets/westlake-map.png",
+  "transport": "train",
+  "theme": "cream-terracotta",
+  "duration": 15,
+  "stops": [
+    {
+      "day": "D1",
+      "pin": [765, 405],
+      "pinLabel": "断桥白堤",
+      "image": "assets/postcard-d1.png",
+      "mode": "illustration",
+      "title": "断桥白堤 · 雷峰夕照",
+      "subtitle": "摇橹船划过湖面 · 温柔看日落",
+      "cardPosition": "below",
+      "zoom": 1.65
+    },
+    {
+      "day": "D2",
+      "pin": [325, 1075],
+      "pinLabel": "杨公堤",
+      "image": "assets/postcard-d2.png",
+      "mode": "illustration",
+      "title": "骑行杨公堤 · 漫游湖西",
+      "subtitle": "穿行绿荫长堤 · 吹湖畔清风",
+      "cardPosition": "above",
+      "zoom": 1.5
+    },
+    {
+      "day": "D3",
+      "pin": [195, 555],
+      "pinLabel": "灵隐 · 龙井",
+      "image": "assets/postcard-d3.png",
+      "mode": "illustration",
+      "title": "灵隐古刹 · 龙井茶山",
+      "subtitle": "晨雾古刹飞檐 · 层叠茶园品茗",
+      "cardPosition": "below",
+      "zoom": 1.65
+    }
+  ]
+}

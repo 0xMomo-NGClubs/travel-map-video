@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travel Map Pin Coordinate Picker (1080×1920)</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #1a1d20;
+        color: #f3f4f6;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        display: flex;
+        gap: 28px;
+        align-items: flex-start;
+      }
+      .canvas-wrap {
+        position: relative;
+        width: 405px;
+        height: 720px;
+        background: #2b3036;
+        border: 2px solid #495057;
+        border-radius: 12px;
+        overflow: hidden;
+        cursor: crosshair;
+        flex-shrink: 0;
+      }
+      #preview {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .dot {
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        margin-left: -7px;
+        margin-top: -7px;
+        border-radius: 50%;
+        background: #d94e32;
+        border: 2px solid #fff;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+        pointer-events: none;
+      }
+      .dot span {
+        position: absolute;
+        left: 16px;
+        top: -6px;
+        background: rgba(0, 0, 0, 0.78);
+        color: #fff;
+        font-size: 12px;
+        padding: 2px 6px;
+        border-radius: 4px;
+        white-space: nowrap;
+      }
+      .panel {
+        max-width: 480px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      button {
+        background: #d94e32;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 16px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button.secondary {
+        background: #3a4149;
+      }
+      pre {
+        background: #111417;
+        padding: 14px;
+        border-radius: 8px;
+        overflow: auto;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .hint {
+        color: #9ca3af;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="canvas-wrap" id="stage">
+      <img id="preview" alt="Drop or select a 9:16 map image" />
+    </div>
+    <div class="panel">
+      <h2 style="margin: 0">Map Pin Coordinate Picker</h2>
+      <p class="hint">
+        1. Choose your 9:16 hand-drawn map image.<br />
+        2. Click landmarks in order (D1, D2, D3...).<br />
+        3. Copy the exact <code>1080×1920</code> coordinates directly into <code>trip.json</code>.
+      </p>
+      <input type="file" id="file-input" accept="image/*" />
+      <div style="display: flex; gap: 10px">
+        <button id="copy-btn">Copy JSON Snippet</button>
+        <button id="clear-btn" class="secondary">Clear Pins</button>
+      </div>
+      <pre id="output">[]</pre>
+    </div>
+
+    <script>
+      const stage = document.getElementById("stage");
+      const preview = document.getElementById("preview");
+      const output = document.getElementById("output");
+      const pins = [];
+
+      document.getElementById("file-input").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        preview.src = URL.createObjectURL(file);
+      });
+
+      function renderPins() {
+        stage.querySelectorAll(".dot").forEach((el) => el.remove());
+        pins.forEach((p, idx) => {
+          const dot = document.createElement("div");
+          dot.className = "dot";
+          dot.style.left = `${(p.x / 1080) * 100}%`;
+          dot.style.top = `${(p.y / 1920) * 100}%`;
+          dot.innerHTML = `<span>D${idx + 1} (${p.x}, ${p.y})</span>`;
+          stage.appendChild(dot);
+        });
+        output.textContent = JSON.stringify(
+          pins.map((p, i) => ({ day: `D${i + 1}`, pin: [p.x, p.y] })),
+          null,
+          2,
+        );
+      }
+
+      stage.addEventListener("click", (e) => {
+        const rect = stage.getBoundingClientRect();
+        const x = Math.round(((e.clientX - rect.left) / rect.width) * 1080);
+        const y = Math.round(((e.clientY - rect.top) / rect.height) * 1920);
+        pins.push({ x, y });
+        renderPins();
+      });
+
+      document.getElementById("clear-btn").addEventListener("click", () => {
+        pins.length = 0;
+        renderPins();
+      });
+
+      document.getElementById("copy-btn").addEventListener("click", () => {
+        navigator.clipboard.writeText(output.textContent);
+      });
+    </script>
+  </body>
+</html>

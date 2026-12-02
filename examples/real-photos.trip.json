@@ -1,0 +1,58 @@
+{
+  "title": "杭州西湖",
+  "subtitle": "3 日实拍手账",
+  "budget": "人均 ¥1600 · 不赶路",
+  "cta": "收藏这份行程",
+  "ticketCode": "MEMORIES · WEST LAKE",
+  "ticketRoute": "旅行实拍 · 3 DAYS",
+  "ticketStamp": "实拍明信片",
+  "outroSummary": "杭州西湖 3 日慢游 · 实拍精选",
+  "mapImage": "assets/westlake-map.png",
+  "transport": "train",
+  "theme": "cream-terracotta",
+  "duration": 15,
+  "audio": {
+    "src": "assets/bgm.mp3",
+    "volume": 0.45,
+    "fadeIn": 0.8,
+    "fadeOut": 1.2
+  },
+  "stops": [
+    {
+      "day": "D1",
+      "pin": [765, 405],
+      "pinLabel": "断桥白堤",
+      "image": "assets/my-photo-d1.jpg",
+      "mode": "photo",
+      "objectPosition": "50% 40%",
+      "photoBadge": "📍 断桥 · 17:45 实拍",
+      "title": "断桥白堤 · 雷峰夕照",
+      "subtitle": "摇橹船划过湖面 · 温柔看日落",
+      "cardPosition": "below"
+    },
+    {
+      "day": "D2",
+      "pin": [325, 1075],
+      "pinLabel": "杨公堤",
+      "image": "assets/my-photo-d2.jpg",
+      "mode": "photo",
+      "objectPosition": "50% 28%",
+      "photoBadge": "📍 杨公堤 · 10:20 实拍",
+      "title": "骑行杨公堤 · 漫游湖西",
+      "subtitle": "穿行绿荫长堤 · 吹湖畔清风",
+      "cardPosition": "above"
+    },
+    {
+      "day": "D3",
+      "pin": [195, 555],
+      "pinLabel": "灵隐 · 龙井",
+      "image": "assets/my-photo-d3.jpg",
+      "mode": "photo",
+      "objectPosition": "50% 50%",
+      "photoBadge": "📍 龙井村 · 08:15 实拍",
+      "title": "灵隐古刹 · 龙井茶山",
+      "subtitle": "晨雾古刹飞檐 · 层叠茶园品茗",
+      "cardPosition": "below"
+    }
+  ]
+}
