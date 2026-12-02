@@ -2,7 +2,7 @@
 
 Works with any image generation model (GPT-Image, Gemini Imagen, Midjourney, Flux, ComfyUI, etc.).
 
-> **Optional quick start**: Don't have an image generator set up yet? You can optionally use **[ZZAI](https://www.zzai.app/?s=xhFC)** to generate the 9:16 hand-drawn map, 4:3 watercolor postcards, or photo-to-watercolor cards in one place (completely optional — any model or your own real photos work).
+> **Optional quick start**: Don't have an image generator set up yet? You can optionally use **[ZZAI](https://0xmomo.com/zzai)** (`scripts/zzai_image.py`) to generate the 9:16 hand-drawn map, 4:3 watercolor postcards, or photo-to-watercolor cards in one place (completely optional — any model or your own real photos work).
 
 > **Golden rule**: Always forbid text, labels, pins, dashed lines, and borders inside generated images. All typography, routes, and pins are rendered crisply in HTML/SVG so there is zero garbled text.
 

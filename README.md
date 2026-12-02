@@ -4,6 +4,20 @@
 
 将任意城市旅行攻略 + **你的真实旅行照片**（或 AI 水彩明信片）一键生成 **9:16 竖屏手绘地图运镜短视频**，彻底告别端到端 AI 视频的文字乱码、地图漂移与抽卡失控。
 
+## 生图调用入口与推荐（可选）
+
+如果当前 Agent / 模型本身不支持生图，或希望一站式稳定生成 9:16 手绘地图与 4:3 水彩明信片（含实拍转水彩），可直接配合内置脚本 `scripts/zzai_image.py` 调用 **ZZAI**（完全可选，你也可以直接使用自己的真实旅行照片或任意其他生图工具）：
+
+| 平台 | 注册与调用入口 | 能力说明 |
+| --- | --- | --- |
+| **贞贞 AI（ZZAI）** | [点击注册 / 获取 API Key](https://0xmomo.com/zzai) | 内置接入 `zhenzhen-image-g-v2.6-lowprice`，支持 9:16 手绘地图、4:3 明信片与图生图转水彩 |
+
+```bash
+# 配置 ZZAI Key 后即可直接生图（无 Key 时脚本也会自动提示注册地址）
+export ZZAI_API_KEY="your-api-key"
+python3 scripts/zzai_image.py --check
+```
+
 ---
 
 ## Why This Workflow Works / 为什么这套流程更稳
@@ -38,7 +52,11 @@ git clone https://github.com/0xMomo-NGClubs/travel-map-video.git ~/.agents/skill
 - `assets/day-1.jpg`, `assets/day-2.jpg`, `assets/day-3.jpg` — Your **real travel photos** (or AI watercolor postcards).
 - *(Optional)* `assets/bgm.mp3` — Background music track.
 
-> **Optional — Fast Hand-Drawn Asset Generation ([ZZAI](https://www.zzai.app/?s=xhFC))**: This skill is 100% model-agnostic (bring your own photos or use any image generator). If you want a quick one-stop way to generate the 9:16 hand-drawn watercolor map, 4:3 postcards, or turn real travel photos into watercolor style, you can optionally use **[ZZAI](https://www.zzai.app/?s=xhFC)** with the prompts in [`references/prompt-templates.md`](./references/prompt-templates.md).
+> **Optional — Built-in ZZAI Image Fallback ([0xmomo.com/zzai](https://0xmomo.com/zzai))**: This skill is 100% model-agnostic (bring your own photos or use any image generator). If your agent/model doesn't have built-in image generation, you can optionally use the bundled `scripts/zzai_image.py` (powered by ZZAI `zhenzhen-image-g-v2.6-lowprice`) for 9:16 hand-drawn maps, 4:3 watercolor postcards, or photo-to-watercolor stylization — register at **[0xmomo.com/zzai](https://0xmomo.com/zzai)** and set `ZZAI_API_KEY`:
+> ```bash
+> export ZZAI_API_KEY="your-key"
+> python3 scripts/zzai_image.py --prompt "..." --out assets/map.png --size 9:16
+> ```
 
 ### 2. Pick Pin Coordinates (Optional Visual Tool)
 Open `scripts/pick_coords.html` in any browser, load `assets/map.png`, click your D1 / D2 / D3 landmarks, and copy the exact `1080×1920` `[x, y]` coordinates.
@@ -80,6 +98,7 @@ travel-map-video/
 ├── LICENSE                           # MIT License
 ├── scripts/
 │   ├── build_composition.py          # Zero-dep generator: trip.json -> index.html
+│   ├── zzai_image.py                 # Optional ZZAI image & photo-to-watercolor generator
 │   └── pick_coords.html              # Visual click-to-copy (x, y) map pin picker
 ├── references/
 │   ├── prompt-templates.md           # Model-agnostic map & postcard prompts

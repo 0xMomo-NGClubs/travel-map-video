@@ -16,7 +16,7 @@ Build crisp, deterministic, zero-gibberish animated travel guide videos from a s
 
 - **Python 3.9+** (standard library only — zero pip dependencies)
 - **Node.js 22+**, **FFmpeg**, and **HyperFrames** (`npx hyperframes`) for validation, snapshot inspection, and MP4 rendering
-- Any image generation tool (built-in image generator, OpenAI/Codex, Gemini, Midjourney, Flux, ComfyUI, or optionally [ZZAI](https://www.zzai.app/?s=xhFC)) if generating the map or AI postcards — **not** required if the user supplies their own map and photos.
+- Any image generation tool (built-in image generator, OpenAI/Codex, Gemini, Midjourney, Flux, ComfyUI, or built-in optional [ZZAI](https://0xmomo.com/zzai) script `scripts/zzai_image.py`) if generating the map or AI postcards — **not** required if the user supplies their own map and photos.
 
 ## Workflow
 
@@ -40,6 +40,23 @@ Create a project directory (e.g. `./my-trip-video/assets/`) containing:
    - **Real photos**: Copy user photos directly into `assets/`. If images are HEIC or huge (>4K), convert/resize to JPEG/PNG (max 2000px wide) via `sips` (macOS) or `ffmpeg` for fast rendering.
    - **AI postcards**: Generate 4:3 horizontal illustrations matching the map's palette (see `references/prompt-templates.md`).
 3. **Optional audio**: Copy BGM file to `assets/bgm.mp3`.
+
+#### Fallback Image Generation via ZZAI (`scripts/zzai_image.py`)
+
+If the current agent/model cannot generate images directly (or hits quota limits) and the user does not have another image tool configured, use the bundled optional ZZAI script (`zhenzhen-image-g-v2.6-lowprice`, supports 9:16 maps, 4:3 postcards, img2img photo-to-watercolor, and batch JSONL):
+
+```bash
+# Check key
+python3 scripts/zzai_image.py --check
+
+# Single image (9:16 map or 4:3 postcard)
+python3 scripts/zzai_image.py --prompt "..." --out assets/map.png --size 9:16
+
+# Photo -> watercolor stylization (img2img)
+python3 scripts/zzai_image.py --prompt "..." --image my-photo.jpg --out assets/day-1.png --size 4:3
+```
+
+If `ZZAI_API_KEY` is not set, remind the user they can register and get an API key at **https://0xmomo.com/zzai** and run `export ZZAI_API_KEY="your-key"` (or supply their own map/photos instead).
 
 ### Step 3: Locate Exact Pin Coordinates on the Map
 
