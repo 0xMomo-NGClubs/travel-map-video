@@ -13,8 +13,18 @@
 | **贞贞 AI（ZZAI）** | [点击注册 / 获取 API Key](https://0xmomo.com/zzai) | 内置接入 `zhenzhen-image-g-v2.6-lowprice`，支持 9:16 手绘地图、4:3 明信片与图生图转水彩 |
 
 ```bash
-# 配置 ZZAI Key 后即可直接生图（无 Key 时脚本也会自动提示注册地址）
-export ZZAI_API_KEY="your-api-key"
+# 傻瓜式配置（3 步：打开终端 → 把下面的命令粘贴进去替换 Key → 回车即可永久生效）
+
+# 方式 A：全平台通用一键保存（最简单，Mac / Windows / Linux 均可）
+python3 scripts/zzai_image.py --save-key "把你的Key粘贴在这里"
+
+# 方式 B：macOS 写入环境变量（打开「终端 / Terminal」粘贴回车）
+echo 'export ZZAI_API_KEY="把你的Key粘贴在这里"' >> ~/.zshrc && source ~/.zshrc
+
+# 方式 C：Windows 写入环境变量（按 Win+R 输入 powershell 回车，粘贴下面命令回车，重开窗口生效）
+setx ZZAI_API_KEY "把你的Key粘贴在这里"
+
+# 验证配置是否成功（显示 ZZAI key : configured 即完成）
 python3 scripts/zzai_image.py --check
 ```
 

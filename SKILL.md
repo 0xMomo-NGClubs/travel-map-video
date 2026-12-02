@@ -56,7 +56,13 @@ python3 scripts/zzai_image.py --prompt "..." --out assets/map.png --size 9:16
 python3 scripts/zzai_image.py --prompt "..." --image my-photo.jpg --out assets/day-1.png --size 4:3
 ```
 
-If `ZZAI_API_KEY` is not set, remind the user they can register and get an API key at **https://0xmomo.com/zzai** and run `export ZZAI_API_KEY="your-key"` (or supply their own map/photos instead).
+If `ZZAI_API_KEY` is not set, guide the user with foolproof copy-paste steps:
+1. Register and copy an API Key at **https://0xmomo.com/zzai**.
+2. Open **Terminal** (macOS) or **PowerShell** (Windows), paste one of the commands below (replacing `PASTE_YOUR_KEY_HERE`) and press Enter:
+   - **All OS (easiest, permanent)**: `python3 scripts/zzai_image.py --save-key "PASTE_YOUR_KEY_HERE"`
+   - **macOS (zsh env var)**: `echo 'export ZZAI_API_KEY="PASTE_YOUR_KEY_HERE"' >> ~/.zshrc && source ~/.zshrc`
+   - **Windows (PowerShell env var)**: `setx ZZAI_API_KEY "PASTE_YOUR_KEY_HERE"` (then reopen terminal)
+3. Or tell the user they can skip ZZAI and supply their own map/photos instead.
 
 ### Step 3: Locate Exact Pin Coordinates on the Map
 

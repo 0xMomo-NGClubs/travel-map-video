@@ -164,8 +164,24 @@ def main() -> int:
     parser.add_argument("--quality", default="high", help="low, medium, high (default: high)")
     parser.add_argument("--model", default=DEFAULT_MODEL, help=f"ZZAI model (default: {DEFAULT_MODEL})")
     parser.add_argument("--api-key", help="Override ZZAI_API_KEY")
+    parser.add_argument("--save-key", help="Save your ZZAI API key locally (~/.config/zzai/api_key) for future runs")
     parser.add_argument("--check", action="store_true", help="Check whether ZZAI_API_KEY is configured")
     args = parser.parse_args()
+
+    if args.save_key:
+        cleaned = args.save_key.strip()
+        if not cleaned or cleaned in ("your-api-key", "把你的Key粘贴在这里"):
+            print("Error: please paste your real ZZAI API key.", file=sys.stderr)
+            return 1
+        key_file = Path.home() / ".config" / "zzai" / "api_key"
+        key_file.parent.mkdir(parents=True, exist_ok=True)
+        key_file.write_text(cleaned + "\n", encoding="utf-8")
+        try:
+            os.chmod(key_file, 0o600)
+        except OSError:
+            pass
+        print(f"Saved ZZAI API key to {key_file} (ready to use!).")
+        return 0
 
     key = resolve_key(args.api_key)
     if args.check:
@@ -173,14 +189,24 @@ def main() -> int:
         print(f"ZZAI model    : {args.model}")
         print(f"ZZAI key      : {'configured' if key else 'missing'}")
         if not key:
-            print(f"Register & get an API key at: {SIGNUP_URL}")
+            print(
+                f"\n1. Register & copy your API Key at: {SIGNUP_URL}\n"
+                '2. Paste & press Enter (Mac/Win/Linux permanent):\n'
+                '   python3 scripts/zzai_image.py --save-key "PASTE_YOUR_KEY_HERE"'
+            )
         return 0 if key else 1
 
     if not key:
         print(
-            "ZZAI_API_KEY is not set.\n"
-            f"Register and create an API key at: {SIGNUP_URL}\n"
-            'Then run: export ZZAI_API_KEY="your-api-key"',
+            "ZZAI_API_KEY is not configured yet.\n\n"
+            f"Step 1: Register and copy your API Key at: {SIGNUP_URL}\n"
+            "Step 2: Open Terminal (macOS) or PowerShell (Windows), paste ONE command below and press Enter:\n\n"
+            '  [Easiest / All OS permanent]\n'
+            '  python3 scripts/zzai_image.py --save-key "PASTE_YOUR_KEY_HERE"\n\n'
+            '  [macOS zsh env var]\n'
+            '  echo \'export ZZAI_API_KEY="PASTE_YOUR_KEY_HERE"\' >> ~/.zshrc && source ~/.zshrc\n\n'
+            '  [Windows PowerShell env var]\n'
+            '  setx ZZAI_API_KEY "PASTE_YOUR_KEY_HERE"\n',
             file=sys.stderr,
         )
         return 1
